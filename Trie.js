@@ -19,17 +19,55 @@ class Trie {
 
     insert(word) {
         // TODO Insert word symbol by symbol
+        let node = this.root;
+        for(let i=0; i<word.length; i++){
+            const symbol = word[i];
+            if(!node.children[symbol]){
+                node.children[symbol] = new TrieNode(symbol);
+            }
+
+            node = node.children[symbol];
+
+            if(i == word.length - 1){
+                node.isWord = true;
+            }
+        }
 
     }
 
     hasNode(word){
         // TODO Check is word in Trie
-        return false;
+        let node = this.root;
+
+        for (let i = 0; i < word.length; i++) {
+            const symbol = word[i];
+            if (!node.children[symbol]) {
+                return false;
+            }
+
+            node = node.children[symbol];
+        }
+
+        return node.isWord;
     }
 
     getAllNodes(){
         // TODO returns all nodes as array
-        return [];
+        const nodes = [];
+
+        function traverse(node) {
+            if (node === null) return;
+            nodes.push(node);
+            for (const childKey in node.children) {
+                if (node.children.hasOwnProperty(childKey)) {
+                    const childNode = node.children[childKey];
+                    traverse(childNode);
+                }
+            }
+        }
+
+        traverse(this.root);
+        return nodes;
     }
 }
 
